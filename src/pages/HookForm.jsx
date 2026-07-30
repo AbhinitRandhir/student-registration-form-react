@@ -21,26 +21,18 @@ function HookForm() {
   return (
     <div className="container mt-5 mb-5">
       <div className="row justify-content-center">
-
         <div className="col-lg-7">
-
           <div className="card shadow">
-
             <div className="card-header bg-danger text-white text-center">
               <h3>React Hook Form</h3>
             </div>
 
             <div className="card-body">
-
               <form onSubmit={handleSubmit(onSubmit)}>
-
                 {/* Name */}
 
                 <div className="mb-3">
-
-                  <label className="form-label">
-                    Full Name
-                  </label>
+                  <label className="form-label">Full Name</label>
 
                   <input
                     type="text"
@@ -51,19 +43,13 @@ function HookForm() {
                     })}
                   />
 
-                  <small className="text-danger">
-                    {errors.name?.message}
-                  </small>
-
+                  <small className="text-danger">{errors.name?.message}</small>
                 </div>
 
                 {/* Email */}
 
                 <div className="mb-3">
-
-                  <label className="form-label">
-                    Email
-                  </label>
+                  <label className="form-label">Email</label>
 
                   <input
                     type="email"
@@ -78,19 +64,13 @@ function HookForm() {
                     })}
                   />
 
-                  <small className="text-danger">
-                    {errors.email?.message}
-                  </small>
-
+                  <small className="text-danger">{errors.email?.message}</small>
                 </div>
 
                 {/* Mobile */}
 
                 <div className="mb-3">
-
-                  <label className="form-label">
-                    Mobile Number
-                  </label>
+                  <label className="form-label">Mobile Number</label>
 
                   <input
                     type="text"
@@ -99,8 +79,8 @@ function HookForm() {
                     {...register("mobile", {
                       required: "Mobile Number is required",
                       pattern: {
-                        value: /^[0-9]{10}$/,
-                        message: "Mobile Number must be exactly 10 digits",
+                        value: /^[7-9]\d{9}$/,
+                        message: "Enter a valid 10-digit mobile number",
                       },
                     })}
                   />
@@ -108,16 +88,12 @@ function HookForm() {
                   <small className="text-danger">
                     {errors.mobile?.message}
                   </small>
-
                 </div>
 
                 {/* Course */}
 
                 <div className="mb-3">
-
-                  <label className="form-label">
-                    Course
-                  </label>
+                  <label className="form-label">Course</label>
 
                   <select
                     className={`form-select ${errors.course ? "is-invalid" : ""}`}
@@ -134,19 +110,14 @@ function HookForm() {
                   <small className="text-danger">
                     {errors.course?.message}
                   </small>
-
                 </div>
 
                 {/* Gender */}
 
                 <div className="mb-3">
-
-                  <label className="form-label d-block">
-                    Gender
-                  </label>
+                  <label className="form-label d-block">Gender</label>
 
                   <div className="form-check form-check-inline">
-
                     <input
                       className="form-check-input"
                       type="radio"
@@ -156,14 +127,10 @@ function HookForm() {
                       })}
                     />
 
-                    <label className="form-check-label">
-                      Male
-                    </label>
-
+                    <label className="form-check-label">Male</label>
                   </div>
 
                   <div className="form-check form-check-inline">
-
                     <input
                       className="form-check-input"
                       type="radio"
@@ -173,10 +140,7 @@ function HookForm() {
                       })}
                     />
 
-                    <label className="form-check-label">
-                      Female
-                    </label>
-
+                    <label className="form-check-label">Female</label>
                   </div>
 
                   <br />
@@ -184,16 +148,12 @@ function HookForm() {
                   <small className="text-danger">
                     {errors.gender?.message}
                   </small>
-
                 </div>
 
                 {/* City */}
 
                 <div className="mb-3">
-
-                  <label className="form-label">
-                    City
-                  </label>
+                  <label className="form-label">City</label>
 
                   <input
                     type="text"
@@ -204,16 +164,12 @@ function HookForm() {
                     })}
                   />
 
-                  <small className="text-danger">
-                    {errors.city?.message}
-                  </small>
-
+                  <small className="text-danger">{errors.city?.message}</small>
                 </div>
 
-                {/* Terms */}
+                {/* Terms  */}
 
                 <div className="mb-3 form-check">
-
                   <input
                     className="form-check-input"
                     type="checkbox"
@@ -223,37 +179,24 @@ function HookForm() {
                     })}
                   />
 
-                  <label
-                    className="form-check-label"
-                    htmlFor="terms"
-                  >
+                  <label className="form-check-label" htmlFor="terms">
                     I accept Terms & Conditions
                   </label>
 
                   <br />
 
-                  <small className="text-danger">
-                    {errors.terms?.message}
-                  </small>
-
+                  <small className="text-danger">{errors.terms?.message}</small>
                 </div>
 
                 <div className="text-center">
-
                   <button type="submit" className="btn btn-danger">
                     Register
-                </button>
-
+                  </button>
                 </div>
-
               </form>
-
             </div>
-
           </div>
-
         </div>
-
       </div>
     </div>
   );
