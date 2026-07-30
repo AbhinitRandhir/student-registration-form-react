@@ -150,22 +150,22 @@ function HookForm() {
                   </small>
                 </div>
 
-                {/* City */}
+                <input
+                  type="text"
+                  className={`form-control ${errors.city ? "is-invalid" : ""}`}
+                  placeholder="Enter City"
+                  {...register("city", {
+                    required: "City is required",
+                    pattern: {
+                      value: /^[A-Za-z\s]{2,30}$/,
+                      message: "Enter a valid city name",
+                    },
+                    validate: (value) =>
+                      !/(.)\1{4,}/.test(value) || "Enter a valid city name",
+                  })}
+                />
 
-                <div className="mb-3">
-                  <label className="form-label">City</label>
-
-                  <input
-                    type="text"
-                    className={`form-control ${errors.city ? "is-invalid" : ""}`}
-                    placeholder="Enter City"
-                    {...register("city", {
-                      required: "City is required",
-                    })}
-                  />
-
-                  <small className="text-danger">{errors.city?.message}</small>
-                </div>
+                <small className="text-danger">{errors.city?.message}</small>
 
                 {/* Terms  */}
 
