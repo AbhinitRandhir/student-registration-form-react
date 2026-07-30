@@ -2,7 +2,6 @@ import { useRef, useState } from "react";
 import "../components/Form.css";
 
 function UncontrolledForm() {
-
   // Refs
   const nameRef = useRef();
   const emailRef = useRef();
@@ -26,8 +25,8 @@ function UncontrolledForm() {
     const gender = maleRef.current.checked
       ? "Male"
       : femaleRef.current.checked
-      ? "Female"
-      : "";
+        ? "Female"
+        : "";
     const city = cityRef.current.value.trim();
 
     if (!name) {
@@ -42,8 +41,10 @@ function UncontrolledForm() {
 
     if (!mobile) {
       newErrors.mobile = "Mobile Number is required";
-    } else if (!/^[0-9]{10}$/.test(mobile)) {
-      newErrors.mobile = "Mobile Number must be 10 digits";
+    } else if (!/^[6-9]\d{9}$/.test(mobile)) {
+      newErrors.mobile = "Enter a valid 10-digit mobile number";
+    } else if (mobile === "0000000000") {
+      newErrors.mobile = "0000000000 is not a valid mobile number";
     }
 
     if (!course) {
@@ -56,6 +57,11 @@ function UncontrolledForm() {
 
     if (!city) {
       newErrors.city = "City is required";
+    } else if (!/^[A-Za-z\s]{3,20}$/.test(city)) {
+      newErrors.city =
+        "City name must contain only letters and be 3 to 20 characters long";
+    } else if (/(.)\1{4,}/.test(city)) {
+      newErrors.city = "Repeated characters are not allowed";
     }
 
     setErrors(newErrors);
@@ -73,10 +79,7 @@ function UncontrolledForm() {
     console.log("Email :", emailRef.current.value);
     console.log("Mobile :", mobileRef.current.value);
     console.log("Course :", courseRef.current.value);
-    console.log(
-      "Gender :",
-      maleRef.current.checked ? "Male" : "Female"
-    );
+    console.log("Gender :", maleRef.current.checked ? "Male" : "Female");
     console.log("City :", cityRef.current.value);
 
     alert("Student Registered Successfully");
@@ -97,22 +100,16 @@ function UncontrolledForm() {
     <div className="container mt-5 mb-5">
       <div className="row justify-content-center">
         <div className="col-lg-7">
-
           <div className="card shadow">
-
             <div className="card-header bg-success text-white text-center">
               <h3>Uncontrolled Student Registration Form</h3>
             </div>
 
             <div className="card-body">
-
               <form onSubmit={handleSubmit}>
-
                 {/* Full Name */}
                 <div className="mb-3">
-                  <label className="form-label">
-                    Full Name
-                  </label>
+                  <label className="form-label">Full Name</label>
 
                   <input
                     type="text"
@@ -121,16 +118,12 @@ function UncontrolledForm() {
                     ref={nameRef}
                   />
 
-                  <small className="text-danger">
-                    {errors.name}
-                  </small>
+                  <small className="text-danger">{errors.name}</small>
                 </div>
 
                 {/* Email */}
                 <div className="mb-3">
-                  <label className="form-label">
-                    Email
-                  </label>
+                  <label className="form-label">Email</label>
 
                   <input
                     type="email"
@@ -139,16 +132,12 @@ function UncontrolledForm() {
                     ref={emailRef}
                   />
 
-                  <small className="text-danger">
-                    {errors.email}
-                  </small>
+                  <small className="text-danger">{errors.email}</small>
                 </div>
 
                 {/* Mobile */}
                 <div className="mb-3">
-                  <label className="form-label">
-                    Mobile Number
-                  </label>
+                  <label className="form-label">Mobile Number</label>
 
                   <input
                     type="text"
@@ -157,16 +146,12 @@ function UncontrolledForm() {
                     ref={mobileRef}
                   />
 
-                  <small className="text-danger">
-                    {errors.mobile}
-                  </small>
+                  <small className="text-danger">{errors.mobile}</small>
                 </div>
 
-                                {/* Course */}
+                {/* Course */}
                 <div className="mb-3">
-                  <label className="form-label">
-                    Course
-                  </label>
+                  <label className="form-label">Course</label>
 
                   <select
                     className={`form-select ${errors.course && "is-invalid"}`}
@@ -178,16 +163,12 @@ function UncontrolledForm() {
                     <option value="Data Science">Data Science</option>
                   </select>
 
-                  <small className="text-danger">
-                    {errors.course}
-                  </small>
+                  <small className="text-danger">{errors.course}</small>
                 </div>
 
                 {/* Gender */}
                 <div className="mb-3">
-                  <label className="form-label d-block">
-                    Select Gender
-                  </label>
+                  <label className="form-label d-block">Select Gender</label>
 
                   <div className="form-check form-check-inline">
                     <input
@@ -198,9 +179,7 @@ function UncontrolledForm() {
                       ref={maleRef}
                     />
 
-                    <label className="form-check-label">
-                      Male
-                    </label>
+                    <label className="form-check-label">Male</label>
                   </div>
 
                   <div className="form-check form-check-inline">
@@ -212,23 +191,17 @@ function UncontrolledForm() {
                       ref={femaleRef}
                     />
 
-                    <label className="form-check-label">
-                      Female
-                    </label>
+                    <label className="form-check-label">Female</label>
                   </div>
 
                   <br />
 
-                  <small className="text-danger">
-                    {errors.gender}
-                  </small>
+                  <small className="text-danger">{errors.gender}</small>
                 </div>
 
                 {/* City */}
                 <div className="mb-3">
-                  <label className="form-label">
-                    City
-                  </label>
+                  <label className="form-label">City</label>
 
                   <input
                     type="text"
@@ -237,27 +210,18 @@ function UncontrolledForm() {
                     ref={cityRef}
                   />
 
-                  <small className="text-danger">
-                    {errors.city}
-                  </small>
+                  <small className="text-danger">{errors.city}</small>
                 </div>
 
                 {/* Submit Button */}
                 <div className="text-center">
-                  <button
-                    type="submit"
-                    className="btn btn-success"
-                  >
+                  <button type="submit" className="btn btn-success">
                     Register
                   </button>
                 </div>
-
               </form>
-
             </div>
-
           </div>
-
         </div>
       </div>
     </div>

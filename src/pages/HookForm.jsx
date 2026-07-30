@@ -174,8 +174,6 @@ function HookForm() {
                   <small className="text-danger">{errors.city?.message}</small>
                 </div>
 
-                <small className="text-danger">{errors.city?.message}</small>
-
                 {/* Terms  */}
 
                 <div className="mb-3 form-check">
